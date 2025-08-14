@@ -1,0 +1,69 @@
+{% extends "index.html" %}
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+{% block content %}
+<h2 class="istatistik-baslik" style="text-align: center;">İstatistikler</h2>
+
+<!-- Zincir Bilgileri Kartları -->
+<div class="streak-cards">
+    <div class="card">
+        <div class="card-title">Mevcut Zincir</div>
+        <p><strong>{{ streak['current'] }}</strong> gün</p>
+    </div>
+    <div class="card">
+        <div class="card-title">En Uzun Zincir</div>
+        <p><strong>{{ streak['longest'] }}</strong> gün</p>
+    </div>
+</div>
+<h2 class="istatistik-baslik" style="text-align: center;">Günlük Kayıtlar</h2>
+<!-- Günlük Kayıtlar Tablosu -->
+<table class="custom-table large-table">
+    <thead>
+        <tr>
+            <th>Tarih</th>
+            <th>Çalışma Saati</th>
+            <th>Çözülen Soru</th>
+            <th>Durum</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in records %}
+<tr>
+    <td>{{ record.formatted_date }}</td>
+    <td>{{ record.study_hours }}</td>
+    <td>{{ record.questions_solved }}</td>
+    <td>
+      {% if record.goals_achieved %}
+        <span style="color: #28a745; font-weight: 600;">Başarılı</span>
+      {% else %}
+        <span style="color: #dc3545; font-weight: 600;">Başarısız</span>
+      {% endif %}
+    </td>
+</tr>
+{% endfor %}
+    </tbody>
+</table>
+<h2 class="istatistik-baslik" style="text-align: center;">Aylık İstatistikler</h2>
+<!-- Aylık İstatistikler Tablosu -->
+<table class="custom-table large-table monthly-table">
+    <thead>
+        <tr>
+            <th>Ay</th>
+            <th>Toplam Saat</th>
+            <th>Toplam Soru</th>
+            <th>Başarılı Gün</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for month in monthly_stats %}
+        <tr>
+            <td>{{ month['month'] }}</td>
+            <td>{{ month['total_hours']|round(1) }}</td>
+            <td>{{ month['total_questions'] }}</td>
+            <td>{{ month['successful_days'] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

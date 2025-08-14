@@ -1,0 +1,89 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="news-container">
+    <h2 class="istatistik-baslik" style="text-align: center;">Güncel KPSS Haberleri</h2>
+    <br>
+    <ul class="news-list">
+        {% for haber in haberler %}
+        <li class="news-item">
+            <a href="{{ haber.link }}" target="_blank">{{ haber.title }}</a>
+            <span class="news-date">{{ haber.published }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<style>
+.news-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.news-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* Kart listesi */
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;  /* Kartlar arası boşluk */
+    padding: 0;
+    margin: 0;
+}
+
+/* Her bir haber kartı */
+.news-item {
+    display: flex;
+    flex-direction: column;
+    background-color: #b1d0b6;
+    border-left: 6px solid #04350b; /* Temaya uygun renk vurgusu */
+    border-radius: 12px;
+    padding: 20px !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.news-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+/* Haber başlığı linki */
+.news-item a {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #063b0d;
+    text-decoration: none;
+}
+
+.news-item a:hover {
+    text-decoration: underline;
+}
+
+/* Yayın tarihi */
+.news-date {
+    margin-top: 8px !important;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+/* Responsive tasarım */
+@media (max-width: 768px) {
+    .news-item {
+        padding: 15px !important;
+    }
+    .news-item a {
+        font-size: 1rem;
+    }
+}
+</style>
+
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "index.html" %}  <!-- Eğer base.html yoksa bu satırı silebilirsin -->
+{% block content %}
+<div class="pomodoro-container">
+    <h2>Pomodoro Sayacı</h2>
+    <div id="timer">25:00</div>
+
+    <!-- Progress bar -->
+    <div class="progress-container" id="progress-bar"></div>
+
+    <div class="pomodoro-buttons">
+        <button id="start">Başlat</button>
+        <button id="stop" disabled>Bitir</button>
+    </div>
+    <div id="break-message" style="display:none;">
+        Ara verme zamanı!
+    </div>
+</div>
+<script src="{{ url_for('static', filename='pomodoro.js') }}"></script>
+{% endblock %}

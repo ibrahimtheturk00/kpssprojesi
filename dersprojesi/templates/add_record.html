@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ekle - Ders Takip</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="record-box">
+            <h2 class="title">Günlük Çalışma <br>Kaydını Güncelle</h2>
+            
+            <!-- Hedef Bilgileri -->
+            <div class="goal-section">
+                <h2>- Hedefleriniz -</h2>
+                <ul style="font-size: 20px !important;">
+                    Günlük Çalışma Süresi: {{ goals.study_hours }} saat <br>
+                    Günlük Çözülecek Soru: {{ goals.question_count }} adet
+                </ul>
+            </div>
+            
+            <!-- Kayıt Formu -->
+            <form method="POST" action="/add_record" class="record-form">
+                <div class="form-group">
+                    <label for="date">Tarih</label>
+                    <input type="date" id="date" name="date" value="{{ today }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="study_hours">Çalışma Süresi (saat)</label>
+                    <input type="number" step="0.1" id="study_hours" name="study_hours" min="0" max="24" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="questions_solved">Çözülen Soru Sayısı</label>
+                    <input type="number" id="questions_solved" name="questions_solved" min="0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Notlar</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+                </div>
+                
+                <div class="form-buttons">
+                    <button type="submit" class="btn-save">Kaydet</button>
+                    <a href="/" class="btn-cancel">İptal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('date').valueAsDate = new Date();
+        
+        document.getElementById('study_hours').addEventListener('change', function() {
+            if(this.value > 24) {
+                alert("Günde maksimum 24 saat çalışılabilir!");
+                this.value = 24;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+{% extends "index.html" %}
+
+{% block content %}
+<h2 class="istatistik-baslik" style="text-align: center;">Rozetler ve Başarımlar</h2>
+<div class="achievements-container">
+
+    {# Açılan rozetler başlığı #}
+    <ul class="achievements-list">
+        {% for achievement in achievements %}
+            {% if achievement.is_unlocked %}
+            <li class="achievement-item unlocked">
+                <img src="{{ url_for('static', filename='images/achievements/' ~ achievement.icon) }}" 
+                     alt="{{ achievement.name }}" class="achievement-icon">
+                <div class="achievement-info">
+                    <strong>{{ achievement.name }}</strong>
+                    <p>{{ achievement.description }}</p>
+                </div>
+            </li>
+            {% endif %}
+        {% endfor %}
+    </ul> <br><br><br><br>
+
+    {# Kilitli rozetler başlığı #}
+    <ul class="achievements-list">
+        {% for achievement in achievements %}
+            {% if not achievement.is_unlocked %}
+            <li class="achievement-item locked">
+                <img src="{{ url_for('static', filename='images/achievements/' ~ achievement.icon) }}" 
+                     alt="{{ achievement.name }}" class="achievement-icon locked-icon">
+                <div class="achievement-info">
+                    <strong>{{ achievement.name }}</strong>
+                    <p>{{ achievement.description }}</p>
+                </div>
+            </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</div>
+
+<style>
+.achievements-container {
+    max-width: 900px !important;
+    margin: 40px auto !important;
+    padding: 20px !important;
+}
+
+.achievements-title {
+    text-align: center !important;
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 30px !important;
+    color: #2e7d32 !important;
+}
+
+.achievements-subtitle {
+    font-size: 1.4rem !important;
+    font-weight: 600 !important;
+    margin: 20px 0 15px !important;
+    color: #1b5e20 !important;
+    text-align: center !important;
+}
+
+.achievements-list {
+    list-style: none !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 20px !important;
+    justify-content: center !important;
+}
+
+.achievement-item {
+    background-color: #e8f5e9 !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 180px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+    transition: transform 0.3s, box-shadow 0.3s !important;
+}
+
+.achievement-item.unlocked:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2) !important;
+}
+
+.achievement-item.locked {
+    opacity: 0.5 !important;
+}
+
+.achievement-icon {
+    width: 128px !important;
+    height: 128px !important;
+}
+
+.locked-icon {
+    filter: grayscale(100%) !important;
+}
+
+.achievement-info {
+    text-align: center !important;
+}
+
+@media (max-width: 600px) {
+    .achievement-item {
+        width: 100% !important;
+    }
+}
+</style>
+
+{% endblock %}

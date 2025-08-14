@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ders Takip</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* Sol sabit menü */
+        .tabs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh; /* Tüm ekran yüksekliği */
+            width: 200px;
+            background-color: #065f46;
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+        }
+
+        .tabs a {
+            background-color: #054130;
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;      /* Dikeyde biraz daha fazla padding ile aralık arttı */
+    font-size: 16px;
+    transition: background 0.3s;
+    display: flex !important;           /* Flex yaparak içerik ortalanacak */
+    justify-content: center; /* Yatayda ortala */
+    align-items: center;     /* Dikeyde ortala */
+    text-align: center;      /* Çok satırlı olursa ortalar */
+    padding:  20px 0px !important;
+    width: 100% !important;  /* Bu satır çok önemli, tam genişlik kaplasın */
+    box-sizing: border-box !important; /* Padding'i genişliğe dahil eder */
+}
+
+        .tabs a:hover,
+        .tabs a.active {
+            background-color: #065f46;
+        }
+
+        /* İçerik kısmı sola boşluk bırakıyor */
+        .main-content {
+    margin-left: 200px !important; /* Menü boşluğu */
+    padding: 2rem !important;
+    max-width: 1100px !important;
+    margin-right: auto !important;
+    padding-left: 200px !important;
+}
+
+        /* Kartları yan yana hizalamak için flex */
+        .card-row {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .card-row .card {
+            flex: 1 1 45%;
+            min-width: 280px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sol Menü -->
+    <div class="tabs">
+        <a href="/">Günlük Takip</a>
+        <a href="{{ url_for('pomodoro') }}">Pomodoro Sayacı</a>
+        <a href="{{ url_for('notlar') }}">Notlarım</a>
+        <a href="{{ url_for('stats') }}">İstatistikler</a>
+        <a href="{{ url_for('charts') }}">Grafikler</a>
+        <a href="{{ url_for('kpss_haberler') }}">KPSS Haberleri</a>
+        <a href="{{ url_for('achievements_page') }}">Başarımlar</a>
+        <a href="{{ url_for('hakkinda') }}">Hakkında</a>
+    </div>
+
+    <!-- Ana içerik -->
+    <div class="main-content">
+        <h1 class="mb-4">Ders Çalışma Takip Sayfası</h1>
+
+        {% block content %}
+        <div class="card-row">
+            <!-- Zincir Bilgisi -->
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Zinciri Kırma!</h5>
+                    <p class="card-text">
+                        Mevcut zincir: <strong>{{ streak['current'] }} gün</strong><br>
+                        En uzun zincir: <strong>{{ streak['longest'] }} gün</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bugünkü Kayıt -->
+            {% if today_record %}
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Bugünkü Kayıt</h5>
+                    <p>
+                        Çalışma saati: {{ today_record['study_hours'] }}<br>
+                        Çözülen soru: {{ today_record['questions_solved'] }}<br>
+                        Durum: 
+                        {% if today_record['goals_achieved'] %}
+                            <span style="color: rgb(45, 68, 45); font-weight: bold;">Başarılı</span>
+                        {% else %}
+                            <span style="color: rgb(118, 42, 42); font-weight: bold;">Hedefe ulaşılamadı</span>
+                        {% endif %}
+                    </p>
+                    <a href="/add_record" class="btn btn-warning">Güncelle</a>
+                </div>
+            </div>
+            {% else %}
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Bugünkü Kaydınız Yok</h5>
+                    <a href="/" class="btn btn-primary">Kayıt Ekle</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Kayıt Ekleme/Güncelleme Formu -->
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Yeni Kayıt</h5>
+                <form method="POST" action="/add">
+                    <div class="mb-3">
+                        <label class="form-label">Çalışma Saati</label>
+                        <input type="number" step="0.1" class="form-control" name="study_hours" 
+                               value="{{ today_record['study_hours'] if today_record else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Çözülen Soru Sayısı</label>
+                        <input type="number" class="form-control" name="questions" 
+                               value="{{ today_record['questions_solved'] if today_record else '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Notlar</label>
+                        <textarea class="form-control" name="notes">{{ today_record['notes'] if today_record else '' }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </form>
+            </div>
+        </div>
+        {% endblock %}
+    </div>
+
+</body>
+</html>

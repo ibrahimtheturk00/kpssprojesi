@@ -1,0 +1,73 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="study-cards-container">
+    <h2 class="istatistik-baslik" style="text-align: center;">Çalışma Saati - Son 7 Gün</h2>
+    <div class="study-card">
+        <canvas id="studyHoursChart"></canvas>
+    </div>
+    <h2 class="istatistik-baslik" style="text-align: center;">Çözülen Soru - Son 7 Gün</h2>
+    <div class="study-card">
+        <canvas id="questionsChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const dates = JSON.parse(`{{ dates|tojson }}`);
+    const studyHours = JSON.parse(`{{ study_hours|tojson }}`);
+    const questionsSolved = JSON.parse(`{{ questions_solved|tojson }}`);
+
+    // Çalışma Saati Grafiği
+    new Chart(document.getElementById('studyHoursChart'), {
+        type: 'bar',
+        data: {
+            labels: dates,
+            datasets: [{
+                label: 'Çalışma Saati',
+                data: studyHours,
+                backgroundColor: '#4CAF50'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+
+    // Çözülen Soru Grafiği
+    new Chart(document.getElementById('questionsChart'), {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [{
+                label: 'Çözülen Soru',
+                data: questionsSolved,
+                borderColor: '#2196F3',
+                backgroundColor: 'rgba(33, 150, 243, 0.2)',
+                fill: true,
+                pointRadius: 3,       // Normal noktaların boyutu
+                pointHoverRadius: 10
+            }]
+        },
+        options: {
+    responsive: true,
+    scales: { y: { beginAtZero: true } },
+    interaction: {
+        mode: 'nearest',      // Fareye en yakın noktayı seç
+        intersect: false      // Noktaya tam gelmek şart değil
+    },
+    plugins: {
+        tooltip: {
+            enabled: true,
+            position: 'nearest',  // Tooltip fareye en yakın noktada açılır
+            yAlign: 'bottom'      // Dilersen üst/alt hizalama
+        }
+    }
+}
+    });
+</script>
+
+{% endblock %}
